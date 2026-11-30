@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #ecf8f3;
+  --color-brand-100: #d0eee1;
+  --color-brand-200: #a3dcc5;
+  --color-brand-500: #0f8f69;
+  --color-brand-600: #027050;
+  --color-brand-700: #025c42;
+  --color-brand-800: #044936;
+  --color-brand-900: #052f24;
+  --color-accent-300: #fccd5c;
+  --color-accent-400: #f9b30e;
+  --color-accent-500: #e29f00;
+  --color-ink: #0f1412;
+  --color-paper: #fafaf7;
+  --color-steel-100: #eef0ec;
+  --color-steel-200: #dfe3de;
+  --color-steel-300: #c6ccc6;
+  --color-steel-600: #55605a;
+  --color-steel-700: #3d4641;
+}
+
+@theme inline {
+  --font-sans: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    /* clip (not hidden) keeps the sticky header working */
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent-400);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Blueprint grid: the "industrial" surface texture */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgb(2 112 80 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(2 112 80 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility bg-blueprint-light {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@theme {
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-drawer-in: drawer-in 0.25s ease-out;
+
+  @keyframes ping-soft {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      /* the drawer sits at the inline end, which is the left side in RTL */
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
